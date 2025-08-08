@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My QR Codes - eEvents</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header 
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="index.html" class="btn btn-ghost">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </a>
+                    <div class="page-title">
+                        <h1>My QR Codes</h1>
+                        <p>Access your event check-in codes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+     Main Content 
+    <main class="main">
+        <div class="container">
+            <div class="qr-layout">
+                 Event List 
+                <div class="qr-sidebar">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Registered Events</h3>
+                            <p>Select an event to view your QR code</p>
+                        </div>
+                        <div class="card-content">
+                            <div id="registeredEventsList" class="registered-events">
+                                 Events will be populated by JavaScript 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 QR Code Display 
+                <div class="qr-main">
+                    <div class="card" id="qrDisplayCard">
+                        <div class="card-header">
+                            <h3 id="selectedEventTitle">Select an Event</h3>
+                            <p id="selectedEventDescription">Choose an event from the list to view your QR code</p>
+                        </div>
+                        <div class="card-content">
+                            <div id="qrCodeDisplay" class="qr-display">
+                                <div class="qr-placeholder">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <h3>Select an Event</h3>
+                                    <p>Choose an event from the list to view your QR code</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeQRCodePage();
+        });
+    </script>
+</body>
+</html>

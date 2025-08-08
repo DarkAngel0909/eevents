@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Events - eEvents</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header 
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="index.html" class="btn btn-ghost">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </a>
+                    <div class="page-title">
+                        <h1>My Events</h1>
+                        <p>View and manage your event registrations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+     Main Content 
+    <main class="main">
+        <div class="container">
+            <div class="tabs">
+                <div class="tab-buttons">
+                    <button class="tab-button active" data-tab="upcoming">
+                        Upcoming Events (<span id="upcomingCount">2</span>)
+                    </button>
+                    <button class="tab-button" data-tab="past">
+                        Past Events (<span id="pastCount">2</span>)
+                    </button>
+                </div>
+
+                 Upcoming Events Tab 
+                <div class="tab-content active" id="upcoming">
+                    <div class="events-grid" id="upcomingEventsGrid">
+                         Upcoming events will be populated by JavaScript 
+                    </div>
+                </div>
+
+                 Past Events Tab 
+                <div class="tab-content" id="past">
+                    <div class="events-grid" id="pastEventsGrid">
+                         Past events will be populated by JavaScript 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMyEventsPage();
+        });
+    </script>
+</body>
+</html>

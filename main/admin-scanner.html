@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Scanner - eEvents Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header 
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="index.html" class="btn btn-ghost">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </a>
+                    <div class="page-title">
+                        <h1>QR Code Scanner</h1>
+                        <p>Check-in students for events</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+     Main Content 
+    <main class="main">
+        <div class="container">
+            <div class="scanner-layout">
+                 Scanner Section 
+                <div class="scanner-main">
+                     Event Selection 
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Select Event</h3>
+                            <p>Choose the event for attendance tracking</p>
+                        </div>
+                        <div class="card-content">
+                            <select id="eventSelect" class="form-select">
+                                <option value="">Select an event</option>
+                                <option value="1">AI Workshop - 2024-01-15 (25 registered)</option>
+                                <option value="2">Career Fair 2024 - 2024-01-20 (180 registered)</option>
+                                <option value="3">Science Club Meeting - 2024-01-18 (35 registered)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                     QR Scanner 
+                    <div class="card" id="scannerCard" style="display: none;">
+                        <div class="card-header">
+                            <h3>QR Code Scanner</h3>
+                            <p>Scan student QR codes or enter registration ID manually</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="scanner-container">
+                                <div class="camera-view" id="cameraView">
+                                    <div class="camera-placeholder">
+                                        <i class="fas fa-camera"></i>
+                                        <p>Camera not active</p>
+                                    </div>
+                                </div>
+                                <div class="scan-result" id="scanResult" style="display: none;">
+                                    <div class="result-content">
+                                        <i class="fas fa-check-circle success"></i>
+                                        <h3>Check-in Successful!</h3>
+                                        <p id="studentName">Student Name</p>
+                                        <p id="registrationId">Registration ID</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="scanner-controls">
+                                <button class="btn btn-primary" id="startScanBtn">
+                                    <i class="fas fa-camera"></i>
+                                    Start Scanner
+                                </button>
+                                <button class="btn btn-outline" id="stopScanBtn" style="display: none;">
+                                    <i class="fas fa-camera-slash"></i>
+                                    Stop Scanner
+                                </button>
+                                <button class="btn btn-primary" id="simulateScanBtn" style="display: none;">
+                                    Simulate Scan
+                                </button>
+                            </div>
+                            <div class="manual-entry">
+                                <h4>Manual Entry</h4>
+                                <div class="manual-input">
+                                    <input type="text" id="manualInput" placeholder="Enter Student ID or Registration ID">
+                                    <button class="btn btn-outline" id="manualSubmitBtn">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 Attendance List 
+                <div class="scanner-sidebar">
+                    <div class="card" id="attendanceCard" style="display: none;">
+                        <div class="card-header">
+                            <div class="attendance-header">
+                                <div>
+                                    <h3>Attendance List</h3>
+                                    <p id="eventTitle">Real-time attendance tracking</p>
+                                </div>
+                                <div class="attendance-stats">
+                                    <div class="stat-number" id="presentCount">0</div>
+                                    <div class="stat-label">of <span id="totalCount">0</span> present</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div id="attendanceList" class="attendance-list">
+                                 Attendance items will be populated by JavaScript 
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeScannerPage();
+        });
+    </script>
+</body>
+</html>

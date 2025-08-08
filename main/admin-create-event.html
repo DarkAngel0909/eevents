@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event - eEvents Admin</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header 
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="index.html" class="btn btn-ghost">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </a>
+                    <div class="page-title">
+                        <h1>Create New Event</h1>
+                        <p>Set up a new event for students</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="previewBtn">
+                        <i class="fas fa-eye"></i>
+                        Preview
+                    </button>
+                    <button class="btn btn-primary" id="createEventBtn">
+                        <i class="fas fa-save"></i>
+                        Create Event
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+     Main Content 
+    <main class="main">
+        <div class="container">
+            <form id="createEventForm" class="create-event-form">
+                 Basic Information 
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Basic Information</h3>
+                        <p>Provide the essential details about your event</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="eventTitle">Event Title *</label>
+                                <input type="text" id="eventTitle" name="title" required placeholder="Enter event title">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="eventDescription">Description *</label>
+                                <textarea id="eventDescription" name="description" required placeholder="Describe your event in detail" rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventCategory">Category *</label>
+                                <select id="eventCategory" name="category" required>
+                                    <option value="">Select category</option>
+                                    <option value="workshop">Workshop</option>
+                                    <option value="seminar">Seminar</option>
+                                    <option value="conference">Conference</option>
+                                    <option value="career">Career Event</option>
+                                    <option value="club">Club Activity</option>
+                                    <option value="sports">Sports</option>
+                                    <option value="cultural">Cultural</option>
+                                    <option value="academic">Academic</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="eventTags">Tags</label>
+                                <input type="text" id="eventTags" name="tags" placeholder="e.g., technology, programming, AI (comma-separated)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 Date and Time 
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Date and Time</h3>
+                        <p>Set when your event will take place</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="eventDate">Event Date *</label>
+                                <input type="date" id="eventDate" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="startTime">Start Time *</label>
+                                <input type="time" id="startTime" name="startTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="endTime">End Time *</label>
+                                <input type="time" id="endTime" name="endTime" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 Location and Capacity 
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Location and Capacity</h3>
+                        <p>Specify where the event will be held and how many can attend</p>
+                    </div>
+                    <div class="card-content">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="eventVenue">Venue *</label>
+                                <input type="text" id="eventVenue" name="venue" required placeholder="e.g., Computer Lab A, Main Auditorium">
+                            </div>
+                            <div class="form-group">
+                                <label for="eventCapacity">Maximum Capacity *</label>
+                                <input type="number" id="eventCapacity" name="capacity" required placeholder="e.g., 50" min="1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 Submit Buttons 
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline">Save as Draft</button>
+                    <button type="submit" class="btn btn-primary">Create Event</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCreateEventPage();
+        });
+    </script>
+</body>
+</html>

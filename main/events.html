@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Events - eEvents</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+     Header 
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="index.html" class="btn btn-ghost">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </a>
+                    <div class="page-title">
+                        <h1>Browse Events</h1>
+                        <p>Discover and register for school events</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+     Main Content 
+    <main class="main">
+        <div class="container">
+             Search and Filter 
+            <section class="search-section">
+                <div class="search-filters">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search events, topics, or tags..." class="search-input">
+                    </div>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="seminar">Seminar</option>
+                        <option value="career">Career</option>
+                        <option value="club">Club</option>
+                        <option value="panel">Panel</option>
+                    </select>
+                </div>
+                <div class="search-results">
+                    <p id="resultsCount">Showing 6 of 6 events</p>
+                    <div class="view-toggle">
+                        <button class="btn btn-sm active" id="listViewBtn">List View</button>
+                        <button class="btn btn-sm btn-outline" id="gridViewBtn">Grid View</button>
+                    </div>
+                </div>
+            </section>
+
+             Events Grid 
+            <section class="events-section">
+                <div id="eventsContainer" class="events-grid">
+                     Events will be populated by JavaScript 
+                </div>
+                <div id="noResults" class="no-results" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>No events found</h3>
+                    <p>Try adjusting your search or filter criteria</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize events page
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeEventsPage();
+        });
+    </script>
+</body>
+</html>

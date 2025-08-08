@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eEvents - School Event Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+          
+        <div id="landing-page" class="page active">
+            <nav class="navbar">
+                <div class="nav-container">
+                    <div class="nav-logo">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>eEvents</span>
+                    </div>
+                    <div class="nav-buttons">
+                        <button class="btn btn-outline" onclick="showLogin()">Login</button>
+                        <button class="btn btn-primary" onclick="showSignup()">Sign Up</button>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to eEvents</h1>
+                    <p>Your comprehensive school event management system</p>
+                    <div class="hero-features">
+                        <div class="feature">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>Event Management</h3>
+                            <p>Create and manage school events effortlessly</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-qrcode"></i>
+                            <h3>QR Code Attendance</h3>
+                            <p>Track attendance with QR code scanning</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-bell"></i>
+                            <h3>Smart Notifications</h3>
+                            <p>Get reminders and updates about events</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="showSignup()">Get Started</button>
+                </div>
+            </main>
+        </div>
+
+       
+        <div id="login-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Login to eEvents</h2>
+                        <p>Access your account to manage events</p>
+                    </div>
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">Email or Student ID</label>
+                            <input type="text" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember-me">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Login</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" onclick="showSignup()">Sign up here</a></p>
+                        <a href="#" onclick="showLanding()">← Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+ 
+        <div id="signup-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join eEvents to start managing school events</p>
+                    </div>
+                    <form id="signup-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-student-id">Student ID</label>
+                            <input type="text" id="signup-student-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-role">Role</label>
+                            <select id="signup-role" required>
+                                <option value="">Select Role</option>
+                                <option value="student">Student</option>
+                                <option value="organizer">Event Organizer</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <input type="password" id="signup-confirm-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+                        <a href="#" onclick="showLanding()">← Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="student-dashboard" class="page">
+            <nav class="dashboard-nav">
+                <div class="nav-container">
+                    <div class="nav-logo">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>eEvents</span>
+                    </div>
+                    <div class="nav-user">
+                        <span id="user-name">Welcome, Student</span>
+                        <button class="btn btn-outline btn-small" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="dashboard-container">
+                <aside class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" onclick="showStudentSection('events')"><i class="fas fa-calendar"></i> Events</a></li>
+                        <li><a href="#" onclick="showStudentSection('registered')"><i class="fas fa-ticket-alt"></i> My Registrations</a></li>
+                        <li><a href="#" onclick="showStudentSection('qr-codes')"><i class="fas fa-qrcode"></i> My QR Codes</a></li>
+                        <li><a href="#" onclick="showStudentSection('profile')"><i class="fas fa-user"></i> Profile</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                     
+                    <div id="student-events" class="dashboard-section active">
+                        <div class="section-header">
+                            <h2>Upcoming Events</h2>
+                            <div class="view-toggle">
+                                <button class="btn btn-small" onclick="toggleView('calendar')">Calendar</button>
+                                <button class="btn btn-small btn-primary" onclick="toggleView('list')">List</button>
+                            </div>
+                        </div>
+                        
+                        <div id="events-calendar" class="calendar-view" style="display: none;">
+                            <div class="calendar-header">
+                                <button onclick="previousMonth()">&lt;</button>
+                                <h3 id="calendar-month"></h3>
+                                <button onclick="nextMonth()">&gt;</button>
+                            </div>
+                            <div class="calendar-grid" id="calendar-grid"></div>
+                        </div>
+
+                        <div id="events-list" class="events-grid">
+                             Events will be populated here 
+                        </div>
+                    </div>
+
+                     Registered Events Section 
+                    <div id="student-registered" class="dashboard-section">
+                        <div class="section-header">
+                            <h2>My Registered Events</h2>
+                        </div>
+                        <div id="registered-events" class="events-grid">
+                             Registered events will be populated here 
+                        </div>
+                    </div>
+
+                     QR Codes Section 
+                    <div id="student-qr-codes" class="dashboard-section">
+                        <div class="section-header">
+                            <h2>My QR Codes</h2>
+                        </div>
+                        <div id="qr-codes-list" class="qr-codes-grid">
+                             QR codes will be populated here 
+                        </div>
+                    </div>
+
+                     Profile Section 
+                    <div id="student-profile" class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Profile Settings</h2>
+                        </div>
+                        <div class="profile-card">
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label for="profile-name">Full Name</label>
+                                    <input type="text" id="profile-name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-email">Email</label>
+                                    <input type="email" id="profile-email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-student-id">Student ID</label>
+                                    <input type="text" id="profile-student-id" readonly>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Update Profile</button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+    
+        <div id="organizer-dashboard" class="page">
+            <nav class="dashboard-nav">
+                <div class="nav-container">
+                    <div class="nav-logo">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>eEvents - Organizer</span>
+                    </div>
+                    <div class="nav-user">
+                        <span id="organizer-name">Welcome, Organizer</span>
+                        <button class="btn btn-outline btn-small" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="dashboard-container">
+                <aside class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" onclick="showOrganizerSection('overview')"><i class="fas fa-chart-bar"></i> Overview</a></li>
+                        <li><a href="#" onclick="showOrganizerSection('events')"><i class="fas fa-calendar"></i> My Events</a></li>
+                        <li><a href="#" onclick="showOrganizerSection('create')"><i class="fas fa-plus"></i> Create Event</a></li>
+                        <li><a href="#" onclick="showOrganizerSection('scanner')"><i class="fas fa-qrcode"></i> QR Scanner</a></li>
+                        <li><a href="#" onclick="showOrganizerSection('reports')"><i class="fas fa-file-alt"></i> Reports</a></li>
+                    </ul>
+                </aside>
+
+                <main class="dashboard-main">
+                     Overview Section 
+                    <div id="organizer-overview" class="dashboard-section active">
+                        <div class="section-header">
+                            <h2>Dashboard Overview</h2>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <i class="fas fa-calendar-alt"></i>
+                                <div class="stat-info">
+                                    <h3 id="total-events">0</h3>
+                                    <p>Total Events</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-users"></i>
+                                <div class="stat-info">
+                                    <h3 id="total-registrations">0</h3>
+                                    <p>Total Registrations</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="stat-info">
+                                    <h3 id="total-attendance">0</h3>
+                                    <p>Total Attendance</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                     Events Management Section 
+                    <div id="organizer-events" class="dashboard-section">
+                        <div class="section-header">
+                            <h2>My Events</h2>
+                            <button class="btn btn-primary" onclick="showOrganizerSection('create')">Create New Event</button>
+                        </div>
+                        <div id="organizer-events-list" class="events-table">
+                             Events table will be populated here 
+                        </div>
+                    </div>
+
+                     Create Event Section 
+                    <div id="organizer-create" class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Create New Event</h2>
+                        </div>
+                        <div class="create-event-card">
+                            <form id="create-event-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="event-title">Event Title</label>
+                                        <input type="text" id="event-title" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="event-type">Event Type</label>
+                                        <select id="event-type" required>
+                                            <option value="">Select Type</option>
+                                            <option value="seminar">Seminar</option>
+                                            <option value="workshop">Workshop</option>
+                                            <option value="club">Club Activity</option>
+                                            <option value="special">Special Program</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="event-description">Description</label>
+                                    <textarea id="event-description" rows="4" required></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="event-date">Date</label>
+                                        <input type="date" id="event-date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="event-time">Time</label>
+                                        <input type="time" id="event-time" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="event-venue">Venue</label>
+                                        <input type="text" id="event-venue" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="event-capacity">Capacity</label>
+                                        <input type="number" id="event-capacity" min="1" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Create Event</button>
+                            </form>
+                        </div>
+                    </div>
+
+                     QR Scanner Section 
+                    <div id="organizer-scanner" class="dashboard-section">
+                        <div class="section-header">
+                            <h2>QR Code Scanner</h2>
+                        </div>
+                        <div class="scanner-container">
+                            <div class="scanner-card">
+                                <h3>Scan Student QR Code</h3>
+                                <div class="scanner-input">
+                                    <input type="text" id="qr-input" placeholder="Scan or enter QR code data">
+                                    <button class="btn btn-primary" onclick="processQRCode()">Process</button>
+                                </div>
+                                <div id="scan-result" class="scan-result"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                     Reports Section 
+                    <div id="organizer-reports" class="dashboard-section">
+                        <div class="section-header">
+                            <h2>Reports & Analytics</h2>
+                        </div>
+                        <div class="reports-container">
+                            <div class="report-card">
+                                <h3>Event Attendance Report</h3>
+                                <select id="report-event">
+                                    <option value="">Select Event</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                            </div>
+                            <div id="report-content" class="report-content"></div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+      
+        <div id="event-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="event-details"></div>
+            </div>
+        </div>
+
+        <div id="qr-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeQRModal()">&times;</span>
+                <div id="qr-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
